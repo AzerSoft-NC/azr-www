@@ -16,21 +16,22 @@ export interface FooterLinkGroup {
   links: NavItem[];
 }
 
-export const LandingNavItems: NavItem[] = [
-  { label: 'Compétences', href: '#tech-stack' },
-  { label: 'Nos Offres', href: '#offers' },
-  { label: 'Clients', href: '#clients' },
-  { label: 'Contact', href: '#contact' },
+export const SiteNavItems: NavItem[] = [
+  { label: 'Accueil', href: '/' },
+  { label: 'Compétences', href: '/skills/' },
+  { label: 'Offres', href: '/offers/' },
+  { label: 'Portfolio', href: '/projects/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'À propos', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
 ];
 
-export const PageNavItems: NavItem[] = [
-  { label: 'Accueil', href: '/' },
-  { label: 'Offres', href: '/offers' },
-  { label: 'Portfolio', href: '/projects' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/contact' },
-  { label: 'À propos', href: '/about' },
-];
+export const SiteNavCta = {
+  label: 'Contactez-nous',
+  href: '/contact/',
+  icon: 'mail',
+  trailingIcon: '',
+};
 
 export const FooterNavItems: NavItem[] = [];
 

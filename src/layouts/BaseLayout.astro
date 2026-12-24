@@ -5,6 +5,8 @@ import manropeFont from '@fontsource-variable/manrope/files/manrope-latin-wght-n
 import SEO from '@/components/seo/SEO.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import Analytics from '@/components/layout/Analytics.astro';
+import Header from '@/components/layout/Header.astro';
+import { SiteNavCta, SiteNavItems } from '@/config/nav.config';
 import ConsentBanner from '@/components/ui/overlay/ConsentBanner';
 import CursorTrail from '@/components/effects/CursorTrail.astro';
 import {
@@ -34,6 +36,7 @@ interface Props {
   includeProfessionalServiceSchema?: boolean;
   extraSchemas?: WithContext<Thing>[];
   eagerReveal?: boolean;
+  showScrollProgress?: boolean;
 }
 
 const {
@@ -49,6 +52,7 @@ const {
   includeProfessionalServiceSchema = false,
   extraSchemas = [],
   eagerReveal = false,
+  showScrollProgress = false,
 } = Astro.props;
 
 // Build JSON-LD schemas
@@ -122,7 +126,19 @@ schemas.push(...extraSchemas);
       Skip to content
     </a>
 
-    <slot name="header" />
+    <Header
+      position="fixed"
+      shape="bar"
+      variant="solid"
+      size="lg"
+      nav={SiteNavItems}
+      showActiveState
+      showCta
+      cta={SiteNavCta}
+      autoHide={false}
+      invertOnReturn={false}
+      showScrollProgress={showScrollProgress}
+    />
 
     <main id="main-content" class="flex-1">
       <slot />

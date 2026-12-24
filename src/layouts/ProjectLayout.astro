@@ -1,6 +1,5 @@
 ---
 import Footer from '@/components/layout/Footer.astro';
-import Header from '@/components/layout/Header.astro';
 import ProjectHero from '@/components/projects/ProjectHero.astro';
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
@@ -42,17 +41,13 @@ const {
 const ogImage = typeof image === 'string' ? image : image?.src || siteConfig.ogImage;
 ---
 
-<BaseLayout title={title} description={description} image={ogImage} imageAlt={imageAlt || title}>
-  <Header
-    slot="header"
-    position="fixed"
-    shape="bar"
-    variant="solid"
-    size="lg"
-    showCta={false}
-    showScrollProgress
-  />
-
+<BaseLayout
+  title={title}
+  description={description}
+  image={ogImage}
+  imageAlt={imageAlt || title}
+  showScrollProgress
+>
   <div class="min-h-screen pt-16">
     <ProjectHero
       title={title}
