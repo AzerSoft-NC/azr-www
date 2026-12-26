@@ -43,7 +43,7 @@ Output goes to `dist/`.
 
 The contact form posts **JSON** from the browser to a public HTTP endpoint (no secrets in the static site). Set at build time:
 
-- **`PUBLIC_MAILER_ENDPOINT`** — full URL of the mailer route (for example `https://apps.azersoft.nc/mail/forms/azersoft-contact` once your reverse proxy is configured).
+- **`PUBLIC_MAILER_ENDPOINT`** — full URL of the public contact route (for example `https://apps.azersoft.nc/mail/v1/contact/azersoft-nc`). When unset, the contact form stays closed.
 
 Payload fields: `name`, `email`, `subject`, `message`, `honeypot` (empty for humans). The UI expects JSON responses shaped like `{ "success": true }` or `{ "success": false, "errors": { "field": ["…"] } }`.
 

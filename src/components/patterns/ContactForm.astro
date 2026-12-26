@@ -20,14 +20,19 @@ const {
 } = Astro.props;
 
 const mailerEndpoint = (endpointFromProp ?? import.meta.env.PUBLIC_MAILER_ENDPOINT ?? '').trim();
+const formEnabled = mailerEndpoint.length > 0;
 
 const { email } = siteConfig;
 ---
 
-<p class="text-foreground-subtle text-sm">
-  Nous sommes désolés, mais le formulaire de contact est momentanément fermé. Veuillez nous
-  contacter par email à <a href={`mailto:${email}`}>{email}</a>.
-</p>
+{
+  !formEnabled && (
+    <p class="text-foreground-subtle text-sm">
+      Nous sommes désolés, mais le formulaire de contact est momentanément fermé. Veuillez nous
+      contacter par email à <a href={`mailto:${email}`}>{email}</a>.
+    </p>
+  )
+}
 
 <form
   id="contact-form"
@@ -45,7 +50,7 @@ const { email } = siteConfig;
       required
       autocomplete="name"
       placeholder="Votre nom"
-      disabled={true}
+      disabled={!formEnabled}
     />
     <Input
       label="Email"
@@ -54,7 +59,7 @@ const { email } = siteConfig;
       required
       autocomplete="email"
       placeholder="vous@exemple.com"
-      disabled={true}
+      disabled={!formEnabled}
     />
   </div>
 
@@ -63,7 +68,7 @@ const { email } = siteConfig;
     name="subject"
     type="text"
     placeholder="Creation de site, application, audit..."
-    disabled={true}
+    disabled={!formEnabled}
   />
 
   <Textarea
@@ -72,7 +77,7 @@ const { email } = siteConfig;
     required
     rows={5}
     placeholder="Expliquez votre projet en quelques lignes."
-    disabled={true}
+    disabled={!formEnabled}
   />
 
   <!-- Honeypot field for spam protection -->
@@ -83,7 +88,7 @@ const { email } = siteConfig;
   <div id="form-message" class="hidden text-sm"></div>
 
   <div class="flex justify-center">
-    <Button type="submit" id="submit-button" class="gap-2" disabled={true}>
+    <Button type="submit" id="submit-button" class="gap-2" disabled={!formEnabled}>
       Envoyer le message
       <Icon name="send" size="sm" />
     </Button>
@@ -101,6 +106,10 @@ const { email } = siteConfig;
       !(button instanceof HTMLButtonElement) ||
       !(message instanceof HTMLElement)
     ) {
+      return;
+    }
+
+    if (!mailerEndpoint) {
       return;
     }
 
