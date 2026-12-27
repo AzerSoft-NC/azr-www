@@ -3,7 +3,6 @@ import ArticleHero from '@/components/blog/ArticleHero.astro';
 import RelatedPosts from '@/components/blog/RelatedPosts.astro';
 import ShareButtons from '@/components/blog/ShareButtons.astro';
 import Footer from '@/components/layout/Footer.astro';
-import Header from '@/components/layout/Header.astro';
 import siteConfig from '@/config/site.config';
 import { createBlogPostSchema } from '@/lib/schema';
 import type { ImageMetadata } from 'astro';
@@ -63,17 +62,8 @@ const blogPostingSchema = createBlogPostSchema({
     tags,
   }}
   extraSchemas={[blogPostingSchema]}
+  showScrollProgress
 >
-  <Header
-    slot="header"
-    position="fixed"
-    shape="bar"
-    variant="solid"
-    size="lg"
-    showCta={false}
-    showScrollProgress
-  />
-
   <div class="min-h-screen pt-16">
     <!-- Article Hero -->
     <ArticleHero

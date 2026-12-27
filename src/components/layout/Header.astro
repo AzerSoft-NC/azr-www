@@ -27,7 +27,7 @@ import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import Logo from '@/components/ui/marketing/Logo/Logo.astro';
 import siteConfig from '@/config/site.config';
-import { PageNavItems, type NavItem } from '@/config/nav.config';
+import { SiteNavItems, type NavItem } from '@/config/nav.config';
 
 export interface HeaderAction {
   icon: string;
@@ -69,7 +69,7 @@ const {
   variant = 'solid',
   colorScheme = 'default',
   shape = 'bar',
-  nav = PageNavItems,
+  nav = SiteNavItems,
   showCta = false,
   cta = { label: 'Nous contacter', href: '/contact' },
   actions = [],
@@ -114,10 +114,17 @@ const headerClasses = cn(
 
 const innerClasses = headerInnerVariants({ size, shape });
 
+function normalizePath(path: string): string {
+  return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+}
+
 function isActive(href: string): boolean {
   if (!showActiveState) return false;
   if (href.startsWith('#')) return false;
-  return currentPath === href || currentPath.startsWith(href + '/');
+  const path = normalizePath(currentPath);
+  const target = normalizePath(href);
+  if (target === '/') return path === '/';
+  return path === target || path.startsWith(target + '/');
 }
 
 function getSocialIconData(url: string): { icon: string; label: string } {
@@ -178,11 +185,11 @@ const buttonId = `${menuId}-button`;
       {
         layout !== 'minimal' &&
           (hasNavSlot ? (
-            <nav class="hidden items-center gap-1 md:flex" aria-label="Navigation principale">
+            <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
               <slot name="nav" />
             </nav>
           ) : (
-            <nav class="hidden items-center gap-1 md:flex" aria-label="Navigation principale">
+            <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
               {nav.map(({ label, href }) => (
                 <a
                   href={href.startsWith('#') && !isLandingPage ? `/${href}` : href}
@@ -214,7 +221,7 @@ const buttonId = `${menuId}-button`;
           ) : (
             <>
               {showSocialLinks && siteConfig.socialLinks.length > 0 && (
-                <div class="hidden items-center gap-0.5 md:flex">
+                <div class="hidden items-center gap-0.5 lg:flex">
                   {siteConfig.socialLinks.map((url) => {
                     const { icon, label } = getSocialIconData(url);
                     return (
@@ -254,7 +261,7 @@ const buttonId = `${menuId}-button`;
               ))}
 
               {showCta && (
-                <div class="hidden md:flex">
+                <div class="hidden lg:flex">
                   <Button
                     size="sm"
                     href={ctaHref}
@@ -277,7 +284,7 @@ const buttonId = `${menuId}-button`;
               type="button"
               id={buttonId}
               class={cn(
-                'hdr-hamburger inline-flex items-center justify-center rounded-md p-2 md:hidden',
+                'hdr-hamburger inline-flex items-center justify-center rounded-md p-2 lg:hidden',
                 'text-brand-700 dark:text-foreground',
                 'transition-colors',
                 'focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none',
@@ -327,7 +334,7 @@ const buttonId = `${menuId}-button`;
           <div
             id={menuId}
             class={cn(
-              'hidden origin-top scale-y-0 opacity-0 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.12)] md:hidden',
+              'hidden origin-top scale-y-0 opacity-0 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.12)] lg:hidden',
               isFloating
                 ? 'bg-background/95 rounded-b-2xl backdrop-blur-xl'
                 : 'border-border bg-background border-t'
@@ -341,7 +348,7 @@ const buttonId = `${menuId}-button`;
           <div
             id={menuId}
             class={cn(
-              'hidden origin-top scale-y-0 opacity-0 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.12)] md:hidden',
+              'hidden origin-top scale-y-0 opacity-0 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.12)] lg:hidden',
               isFloating
                 ? 'bg-background/95 rounded-b-2xl backdrop-blur-xl'
                 : 'border-border bg-background border-t'
@@ -389,7 +396,7 @@ const buttonId = `${menuId}-button`;
     showMobileMenu && layout !== 'minimal' && (
       <div
         id={`${menuId}-backdrop`}
-        class="pointer-events-none fixed inset-0 z-40 opacity-0 transition-opacity duration-200 md:hidden"
+        class="pointer-events-none fixed inset-0 z-40 opacity-0 transition-opacity duration-200 lg:hidden"
         aria-hidden="true"
       />
     )

@@ -2,12 +2,10 @@
 /**
  * PageLayout
  * Layout wrapper for standard content pages (non-landing)
- * Uses Header + Footer with content page configuration
+ * Uses the shared site header and Footer with content page configuration
  */
 import BaseLayout from './BaseLayout.astro';
-import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
-import { PageNavItems } from '@/config/nav.config';
 import ContactCTA from '@/components/skills/ContactCTA.astro';
 
 interface Props {
@@ -41,20 +39,8 @@ const {
   noindex={noindex}
   nofollow={nofollow}
   eagerReveal={eagerReveal}
+  showScrollProgress={showScrollProgress}
 >
-  <Header
-    slot="header"
-    position="fixed"
-    shape="bar"
-    variant="solid"
-    size="lg"
-    nav={PageNavItems}
-    showActiveState
-    showCta={false}
-    showScrollProgress={showScrollProgress}
-    cta={{ label: 'Contactez-nous', href: '#contact', icon: 'mail', trailingIcon: '' }}
-  />
-
   <main class="min-h-screen pt-16">
     <slot />
 
